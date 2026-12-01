@@ -27,6 +27,7 @@ CONFIG = REPO / "config/conversion_bodies.json"
 DONOR_DIR = REPO / "build/conv/dae"
 FIT_DIR = REPO / "build/conv/fit"
 ASSETS = "Generated/Public/Nudegate/Assets/ConversionBodies"
+FIT_VERSION = 2  # bump when fit_conversion_bodies changes, so cached fits are redone
 BANK = Path("Public/Nudegate/Content/Assets/Characters/[PAK]_ConversionBodies/_merged.lsf")
 
 
@@ -84,7 +85,7 @@ def stage_conversion_bodies(stage, divine, mods_dir, gr2_divine):
         resources, mapping, report = [], {body: {} for body in sources}, {"shapes": {}, "replacer_mesh_sha": fingerprint}
         FIT_DIR.mkdir(parents=True, exist_ok=True)
         for name in shapes(config):
-            cached = FIT_DIR / f"{name}.{fingerprint}.npy"
+            cached = FIT_DIR / f"{name}.{fingerprint}.v{FIT_VERSION}.npy"
             if cached.is_file():
                 shaped = np.load(cached)
                 stats = {"cached": True}

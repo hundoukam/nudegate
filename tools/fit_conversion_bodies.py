@@ -82,7 +82,13 @@ def surface_samples(positions, tris):
     return np.concatenate(pts), np.concatenate(nrm)
 
 
-def fit(source, src_tris, target, tgt_tris, rounds=(40, 25, 15, 10, 8, 8)):
+def fit(source, src_tris, target, tgt_tris, rounds=(40, 25, 15, 10, 8, 8), ray_below=0.8, ray_k=384, max_perp=0.012):
+    """Closest-point fit; on the legs (y < ray_below) match along the vertex normal instead.
+
+    Donors with much thicker legs (Juno E) put the replacer's knees and calves deep inside
+    the donor volume, where the nearest donor surface is the wrong side of the leg and the
+    fit shrank them. Normal shooting finds the matching side; elsewhere it creased breasts,
+    so it is limited to the legs."""
     weld_index, first = weld(source, src_tris)
     base = source[first]
     tris = weld_index[src_tris]
@@ -91,12 +97,21 @@ def fit(source, src_tris, target, tgt_tris, rounds=(40, 25, 15, 10, 8, 8)):
     samples, sample_normals = surface_samples(target, tgt_tris)
     tree = cKDTree(samples)
     current = base.copy()
+    idx = np.arange(len(base))
+    legs = base[:, 1] < ray_below
     for smooth in rounds:
         normals = vertex_normals(current, tris)
-        _, near = tree.query(current, k=24)
+        _, near = tree.query(current, k=ray_k)
         agree = (sample_normals[near] * normals[:, None, :]).sum(-1) > 0.35
-        choice = np.where(agree.any(1), agree.argmax(1), 0)
-        target_points = samples[near[np.arange(len(current)), choice]]
+        choice = np.where(agree[:, :24].any(1), agree[:, :24].argmax(1), 0)
+        offset = samples[near] - current[:, None, :]
+        along = (offset * normals[:, None, :]).sum(-1)
+        perp = np.linalg.norm(offset - along[..., None] * normals[:, None, :], axis=-1)
+        score = np.where(agree & (perp < max_perp), np.abs(along), np.inf)
+        ray = score.argmin(1)
+        hit = legs & np.isfinite(score[idx, ray])
+        choice = np.where(hit, ray, choice)
+        target_points = samples[near[idx, choice]]
         disp = target_points - current
         for _ in range(smooth):
             disp = 0.5 * disp + 0.5 * (lap @ disp)
