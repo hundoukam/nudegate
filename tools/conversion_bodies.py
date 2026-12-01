@@ -35,9 +35,10 @@ CLOTH_DIR = REPO / "build/conv/cloth"
 ASSETS = "Generated/Public/Nudegate/Assets/ConversionBodies"
 FIT_VERSION = 2  # bump when fit_conversion_bodies changes, so cached fits are redone
 SIZE_VERSION = 2  # bump when breast_sizes_bcb or frames_bcb change
-NP_VERSION = 1  # bump when np_donors changes
+NP_VERSION = 4  # bump when np_donors changes
 BANK = Path("Public/Nudegate/Content/Assets/Characters/[PAK]_ConversionBodies/_merged.lsf")
 COLLIDER_BANK = Path("Public/Nudegate/Content/Assets/Characters/[PAK]_ClothColliders/_merged.lsf")
+F80_STRENGTH = {"f80_soft": 0.7, "f80": 1.0, "f80_max": 1.35}  # scale of NudePunk F80's shape
 DONORS = ("mercy_c", "kiriko_c", "juno_b", "juno_e", "jubilee_b", "cinderella_a")
 
 
@@ -80,7 +81,18 @@ def _hash(*parts):
 
 
 def frame_positions(name, base, tris, fingerprint):
-    from fit_conversion_bodies import GEOMETRY, f80_profile, fit
+    """A frame's shape on BCB's mesh, with its touch-ups from config "fixes" (body_fixes.py)."""
+    shaped = _raw_frame(name, base, tris, fingerprint)
+    fixes = load_config().get("fixes", {})
+    if name in fixes:
+        import body_fixes
+        import cloth_bodies
+        shaped = body_fixes.apply(name, shaped, base, tris, fixes, cloth_bodies.load_bcb())
+    return shaped
+
+
+def _raw_frame(name, base, tris, fingerprint):
+    from fit_conversion_bodies import GEOMETRY, fit
     from frames_bcb import FRAMES, build_frame
     from uv_transfer import read_mesh
     if name == "replacer":
@@ -88,7 +100,7 @@ def frame_positions(name, base, tris, fingerprint):
     cached = FIT_DIR / f"{name}.{fingerprint}.v{FIT_VERSION}.npy"
     if name in FRAMES:
         cached = FIT_DIR / f"{name}.{fingerprint}.frame{SIZE_VERSION}.npy"
-    if name.startswith("np_"):
+    if name.startswith(("np_", "f80")):
         cached = FIT_DIR / f"{name}.{fingerprint}.np{NP_VERSION}.npy"
     if cached.is_file():
         return np.load(cached)
@@ -97,7 +109,9 @@ def frame_positions(name, base, tris, fingerprint):
         import np_donors
         shaped, _ = np_donors.donor_frame(name, cloth_bodies.load_bcb())
     elif name.startswith("f80"):
-        shaped = f80_profile(base, tris, {"f80": 1.0, "f80_soft": 0.7, "f80_max": 1.35}[name])
+        # NudePunk's own F80 body at three strengths (the old hand-made profile gave a shelf butt)
+        f80 = frame_positions("np_f80", base, tris, fingerprint)
+        shaped = base + F80_STRENGTH[name] * (f80 - base)
     elif name in FRAMES:
         shaped = build_frame(name, base, tris)
     elif name in DONORS:
@@ -203,6 +217,9 @@ def stage_conversion_bodies(stage, divine, mods_dir, gr2_divine=None):
         if not styles:
             continue
         shaped = frame_positions(frame, base, tris, fingerprint)
+        # NudePunk and F80 frames carry BCB's breasts on a slimmer chest: size them against their own
+        # chest (BCB's bust moved with it), not against BCB's, or XS would get a big dome
+        ref = shaped if frame.startswith(("np_", "f80")) or config.get("fixes", {}).get(frame, {}).get("bcb_breasts") else base
         perk, sag = hang(frame)
         for style in styles:
             dp, ds = STYLES[style]
@@ -213,7 +230,7 @@ def stage_conversion_bodies(stage, divine, mods_dir, gr2_divine=None):
                 if cached.is_file():
                     sized = np.load(cached)
                 else:
-                    sized = rig.to_size(shaped, amount, base, sag=max(s_ - 0.5 * p_, 0.05))
+                    sized = rig.to_size(shaped, amount, ref, sag=max(s_ - 0.5 * p_, 0.05))
                     np.save(cached, sized)
                 human_sized[(frame, style, size)] = sized
 

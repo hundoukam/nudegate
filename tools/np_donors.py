@@ -80,8 +80,11 @@ def match_stance(donor, base):
         delta = np.nan_to_num(delta)
         on = (d[:, 0] * side > 0) & (d[:, 1] < 0.95)
         fade = np.clip((0.95 - d[:, 1]) / 0.15, 0, 1)  # full below 0.80, nothing above the hips
-        for k, axis in ((0, 0), (1, 2)):
-            d[on, axis] += np.interp(d[on, 1], heights, delta[:, k]) * fade[on]
+        # sideways only from the knee down: the donor keeps its own thigh spacing, or thick
+        # thighs are pushed together into one stiff column with no gap between them
+        fade_x = np.clip((0.68 - d[:, 1]) / 0.22, 0, 1)  # full below 0.46 (knee), none above 0.68
+        for k, axis, f in ((0, 0, fade_x), (1, 2, fade)):
+            d[on, axis] += np.interp(d[on, 1], heights, delta[:, k]) * f[on]
     return d
 
 
@@ -93,9 +96,54 @@ def arm_mask(bcb):
     return 1.0 - np.clip((arm - 0.2) / 0.5, 0, 1)
 
 
+def _smooth(t):
+    t = np.clip(t, 0, 1)
+    return t * t * (3 - 2 * t)
+
+
+def chest_weight(p):
+    """1 on BCB's breasts and the front of the chest down to the upper belly, 0 elsewhere."""
+    x, y, z = p[:, 0], p[:, 1], p[:, 2]
+    return (_smooth((0.26 - np.abs(x)) / 0.07) * _smooth((y - 1.08) / 0.06) * _smooth((1.50 - y) / 0.06)
+            * _smooth((-0.02 - z) / 0.05))
+
+
+def upper_weight(p):
+    """1 on the upper torso (upper chest, shoulders, upper back, neck), fading out below mid-chest."""
+    return _smooth((p[:, 1] - 1.32) / 0.12)
+
+
+def keep_bcb_breasts(base, shaped, tris, keep=None, iterations=1500, upper=True):
+    """Replace the donor's breasts with BCB's own, carried along with the body around them.
+
+    The NudePunk donors bring their own (large, hanging) breasts, which the size steps can
+    only add to, so XS was still huge. Over the chest the fitted displacement is swapped for
+    a smooth fill of the displacement at the region's edge: BCB's breasts ride on the donor's
+    rib cage and shoulders, and the breast sizes and styles then apply as on every other body."""
+    from fit_conversion_bodies import boundary_vertices, fit_mask, laplacian, weld
+    weld_index, first = weld(base, tris)
+    b = base[first]
+    lap = laplacian(len(b), weld_index[tris])
+    disp = shaped[first] - b
+    # the upper torso too: the donors' own traps and upper chest gave a hump behind the neck and
+    # a ring across the top of the breasts where their shape met BCB's
+    w = np.maximum(chest_weight(b), upper_weight(b)) if upper else chest_weight(b)
+    # held where the fit itself is held: the neck rim and openings (fit mask) and the arms (keep)
+    held = fit_mask(b, weld_index[tris], boundary_vertices(weld_index[tris]))
+    if keep is not None:
+        held = held * keep[first]
+    inside = (w > 0.001) & (held > 0.05)
+    fill = disp.copy()
+    for _ in range(iterations):
+        fill[inside] = (lap @ fill)[inside]
+    out = disp * (1 - w)[:, None] + fill * w[:, None]
+    return (b + out)[weld_index]
+
+
 def donor_frame(name, bcb):
     from fit_conversion_bodies import fit
     donor, tris = load_donor(name)
     donor = match_stance(align(donor, bcb["positions"]), bcb["positions"])
     shaped, stats = fit(bcb["positions"], bcb["triangles"], donor, tris, extra_mask=arm_mask(bcb))
+    shaped = keep_bcb_breasts(bcb["positions"], shaped, bcb["triangles"], keep=arm_mask(bcb))
     return shaped, stats

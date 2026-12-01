@@ -11,7 +11,7 @@
     "jubilee_b": 4,
     "soft_curvy": 6,
     "f80_soft": 3,
-    "f80": 5,
+    "f80": 8,
     "f80_max": 2,
     "juno_b": 4,
     "cinderella_a": 4,
@@ -24,7 +24,7 @@
     "np_loba": 4,
     "np_domina": 4,
     "np_black_cat": 4,
-    "np_f80": 3,
+    "np_f80": 0,
     "np_thicc": 3,
     "np_toon": 3
   },
@@ -423,5 +423,45 @@
     "natural": 50,
     "perky": 25,
     "heavy": 25
+  },
+  "fixes": {
+    "cinderella_a": {
+      "bcb_breasts": true,
+      "crotch": true
+    },
+    "juno_b": {
+      "bcb_breasts": true,
+      "crotch": true
+    },
+    "juno_e": {
+      "bcb_breasts": true,
+      "crotch": true
+    },
+    "f80": {
+      "butt_smooth": 1.0
+    },
+    "f80_max": {
+      "crotch": true,
+      "butt_smooth": 1.0
+    },
+    "np_toon": {
+      "crotch": true
+    },
+    "kiriko_c": {
+      "butt_smooth": 1.0,
+      "butt_round": 0.8
+    },
+    "np_black_cat": {
+      "butt_smooth": 1.0,
+      "butt_lift": 0.025
+    },
+    "np_domina": {
+      "butt_smooth": 1.0,
+      "butt_round": 1.0,
+      "butt_plump": 0.035
+    },
+    "thick": {
+      "butt_round": 1.0
+    }
   }
 }
