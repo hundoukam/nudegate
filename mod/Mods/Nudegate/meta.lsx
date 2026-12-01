@@ -1,20 +1,41 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <save>
-  <version major="4" minor="0" revision="9" build="0" />
+  <version major="4" minor="0" revision="9" build="328" />
   <region id="Config">
     <node id="root">
       <children>
         <node id="Dependencies" />
         <node id="ModuleInfo">
           <attribute id="Author" type="LSString" value="Nudegate contributors" />
+          <attribute id="CharacterCreationLevelName" type="FixedString" value="" />
           <attribute id="Description" type="LSString" value="Experimental appearance-only patch for explicitly reviewed adult character templates. Limited alpha coverage; preserves existing body families and equipment stats." />
           <attribute id="Folder" type="LSString" value="Nudegate" />
+          <attribute id="LobbyLevelName" type="FixedString" value="" />
+          <attribute id="MD5" type="LSString" value="" />
+          <attribute id="MenuLevelName" type="FixedString" value="" />
           <attribute id="Name" type="LSString" value="Nudegate (adult template alpha)" />
+          <attribute id="NumPlayers" type="uint8" value="4" />
+          <attribute id="PhotoBooth" type="FixedString" value="" />
+          <attribute id="PublishHandle" type="uint64" value="0" />
+          <attribute id="StartupLevelName" type="FixedString" value="" />
+          <attribute id="Tags" type="LSString" value="" />
+          <attribute id="Type" type="FixedString" value="Add-on" />
           <attribute id="UUID" type="FixedString" value="829677c5-f5ad-46dd-bb8f-4c454e88e7ef" />
           <attribute id="Version64" type="int64" value="140737488355329" />
-          <attribute id="MD5" type="LSString" value="" />
-          <attribute id="Type" type="FixedString" value="Add-on" />
-          <attribute id="PublishHandle" type="uint64" value="0" />
+          <children>
+            <!-- BG3 resets the whole load order at startup when PublishVersion/TargetModes are missing (verified 2026-11-30). -->
+            <node id="PublishVersion">
+              <attribute id="Version64" type="int64" value="140737488355329" />
+            </node>
+            <node id="Scripts" />
+            <node id="TargetModes">
+              <children>
+                <node id="Target">
+                  <attribute id="Object" type="FixedString" value="Story" />
+                </node>
+              </children>
+            </node>
+          </children>
         </node>
       </children>
     </node>

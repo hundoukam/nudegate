@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "about": "Share of eligible human/elf NPCs per body. 'replacer' = the installed body mod unchanged (BCB). Shapes are BCB's own mesh reshaped, so textures, weights and jiggle stay BCB's.",
+  "replacer_pak": "BCBPak.pak",
+  "replacer_mesh": "Generated/Public/BCBPak/Assets/HUM_F_NKD_HighPolyTest_KEL.GR2",
+  "replacer_bank": "Public/BCBPak/Content/Assets/Characters/Humans/[PAK]_Female_Clothing/_merged.lsf",
+  "base_bodies": ["db6e5918-8514-4dcc-8363-e8fd3c50cce5", "9e43f0e4-d063-d85c-87b4-470d569645db"],
+  "weights": {
+    "replacer": 30,
+    "f80": 12,
+    "f80_max": 6,
+    "f80_soft": 4,
+    "juno_e": 12,
+    "mercy_c": 8,
+    "kiriko_c": 8,
+    "juno_b": 7,
+    "jubilee_b": 7,
+    "cinderella_a": 6
+  },
+  "labels": {
+    "replacer": "Installed body (BCB)",
+    "f80": "F80 style",
+    "f80_max": "F80 style, max",
+    "f80_soft": "F80 style, soft",
+    "juno_e": "Juno E chubby",
+    "mercy_c": "Mercy C",
+    "kiriko_c": "Kiriko C",
+    "juno_b": "Juno B",
+    "jubilee_b": "Jubilee B",
+    "cinderella_a": "Cinderella A"
+  }
+}

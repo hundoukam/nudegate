@@ -330,6 +330,7 @@ def main():
         for key, value in {'Folder': MODULE, 'UUID': module_id, 'Name': 'Nudegate / donor physics creation prototype',
                            'Version64': '1', 'Description': 'Experimental new-Tav donor body. Native cloth mapping; motion and skin appearance require in-game review.'}.items():
             set_attr(info, key, value)
+        meta.find(".//node[@id='PublishVersion']/attribute[@id='Version64']").set('value', '1')
         meta_path = stage / 'Mods' / MODULE / 'meta.lsx'
         meta_path.parent.mkdir(parents=True, exist_ok=True)
         meta.write(meta_path, encoding='utf-8', xml_declaration=True)

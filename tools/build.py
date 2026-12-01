@@ -716,7 +716,9 @@ def main() -> int:
                      else 'Experimental soft and plush adult body shapes, with normal and strong female frames. ')
                     + ('Includes a new-Tav creation test option. ' if args.tav_presets else '')
                     + 'In-game acceptance is pending; no new jiggle physics are included.')
-                metadata.find('.//node[@id="ModuleInfo"]/attribute[@id="Version64"]').set('value', '422212465065985' if variety else '281474976710658')
+                version64 = '422212465065985' if variety else '281474976710658'
+                metadata.find('.//node[@id="ModuleInfo"]/attribute[@id="Version64"]').set('value', version64)
+                metadata.find('.//node[@id="PublishVersion"]/attribute[@id="Version64"]').set('value', version64)
                 metadata.write(metadata_path, encoding='utf-8', xml_declaration=True)
             for source in generated.rglob('*.GR2'):
                 destination = stage / source.relative_to(generated)

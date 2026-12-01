@@ -107,6 +107,7 @@ def write_module(stage):
               "Version64": VERSION}
     for key, value in values.items():
         info.find(f'attribute[@id="{key}"]').set("value", value)
+    info.find('children/node[@id="PublishVersion"]/attribute[@id="Version64"]').set("value", VERSION)
     destination = stage / "Mods/Nudegate/meta.lsx"
     destination.parent.mkdir(parents=True, exist_ok=True)
     tree.write(destination, encoding="utf-8", xml_declaration=True)
