@@ -79,7 +79,17 @@ internal static class DonorMeshExport {
         foreach(var i in used) {
             var original=body.PrimaryVertexData.Vertices[i];var v=proxy.VertexFormat.CreateInstance();
             v.Position=original.Position;v.Normal=original.Normal;v.Tangent=original.Tangent;v.Binormal=original.Binormal;v.TextureCoordinates0=original.TextureCoordinates0;v.Color0=original.Color0;
-            for(int j=0;j<4;j++) {var name=body.BoneBindings[original.BoneIndices[j]].BoneName;if(!names.TryGetValue(name,out int index))throw new InvalidDataException("Proxy palette lacks body joint"+name);v.BoneIndices[j]=(byte)index;v.BoneWeights[j]=original.BoneWeights[j];}
+            for(int j=0;j<4;j++) {
+                var name=body.BoneBindings[original.BoneIndices[j]].BoneName;
+                if(!names.TryGetValue(name,out int index)) {
+                    // A painted patch outside the template proxy's region (butt, belly) uses joints the
+                    // template proxy never bound; extend its palette. Bounds are rebuilt by the caller.
+                    if(original.BoneWeights[j]==0) {v.BoneIndices[j]=0;v.BoneWeights[j]=0;continue;}
+                    index=proxy.BoneBindings.Count;names.Add(name,index);
+                    proxy.BoneBindings.Add(new BoneBinding{BoneName=name,OBBMin=new float[3],OBBMax=new float[3]});
+                }
+                v.BoneIndices[j]=checked((byte)index);v.BoneWeights[j]=original.BoneWeights[j];
+            }
             vertices.Add(v);
         }
         proxy.PrimaryVertexData.Vertices=vertices;proxy.PrimaryVertexData.Deduplicator=null;Topology(proxy,indices.ToList());
@@ -130,6 +140,15 @@ internal static class DonorMeshExport {
         args=args.Where(a=>!a.StartsWith("--",StringComparison.Ordinal)).ToArray();bool allowNearest=flags.Contains("--allow-nearest"),preserveProxy=flags.Contains("--preserve-template-proxy"),allowHead=flags.Contains("--allow-head-binding"),rebuildBounds=flags.Contains("--rebuild-mesh-bounds");
         if(args.Length==3&&args[0]=="geometry") {
             SafeOutput(args[2],args[1]);var result=GeometryReadback.Generate(args[1]);Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(args[2])));File.WriteAllText(args[2],JsonSerializer.Serialize(result,new JsonSerializerOptions{WriteIndented=true}));Console.WriteLine("Actual serialized geometry read back");return 0;
+        }
+        if(args.Length==3&&args[0]=="colors") {
+            // Raw vertex colour bytes (RGBA) of the first mesh of any GR2, in vertex order.
+            using var stream=File.OpenRead(args[1]);using var reader=new GR2Reader(stream);
+            var root=new Root();reader.Read(root);root.PostLoad(reader.Tag);
+            var verts=root.Meshes[0].PrimaryVertexData.Vertices;
+            var rows=verts.Select(v=>new[]{Encoded(v.Color0.X),Encoded(v.Color0.Y),Encoded(v.Color0.Z),Encoded(v.Color0.W)}).ToArray();
+            File.WriteAllText(args[2],JsonSerializer.Serialize(new{mesh=root.Meshes[0].Name,count=rows.Length,rgba=rows}));
+            Console.WriteLine("Colours written");return 0;
         }
         if(args.Length==3&&args[0]=="selftest") {
             SafeOutput(args[2],args[1]);var result=MappingChecks.Run(NativeState.Load(args[1]));Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(args[2])));File.WriteAllText(args[2],JsonSerializer.Serialize(result,new JsonSerializerOptions{WriteIndented=true}));Console.WriteLine("Controlled cloth mapping checks passed");return 0;

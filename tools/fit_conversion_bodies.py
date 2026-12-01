@@ -82,7 +82,8 @@ def surface_samples(positions, tris):
     return np.concatenate(pts), np.concatenate(nrm)
 
 
-def fit(source, src_tris, target, tgt_tris, rounds=(40, 25, 15, 10, 8, 8), ray_below=0.8, ray_k=384, max_perp=0.012):
+def fit(source, src_tris, target, tgt_tris, rounds=(40, 25, 15, 10, 8, 8), ray_below=0.8, ray_k=384, max_perp=0.012,
+        extra_mask=None):
     """Closest-point fit; on the legs (y < ray_below) match along the vertex normal instead.
 
     Donors with much thicker legs (Juno E) put the replacer's knees and calves deep inside
@@ -94,6 +95,8 @@ def fit(source, src_tris, target, tgt_tris, rounds=(40, 25, 15, 10, 8, 8), ray_b
     tris = weld_index[src_tris]
     lap = laplacian(len(base), tris)
     mask = fit_mask(base, tris, boundary_vertices(tris))
+    if extra_mask is not None:  # per source vertex, 0 = keep the replacer (e.g. arms of donors in another pose)
+        mask = mask * extra_mask[first]
     samples, sample_normals = surface_samples(target, tgt_tris)
     tree = cKDTree(samples)
     current = base.copy()

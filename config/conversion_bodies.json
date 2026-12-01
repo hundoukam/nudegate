@@ -1,32 +1,427 @@
 {
-  "schema_version": 1,
-  "about": "Share of eligible human/elf NPCs per body. 'replacer' = the installed body mod unchanged (BCB). Shapes are BCB's own mesh reshaped, so textures, weights and jiggle stay BCB's.",
+  "schema_version": 2,
+  "about": "Conversion bodies on the replacer (BCB) mesh and each race's own mesh. Every frame exists in every breast size (and, on the human mesh, in three breast styles); an NPC gets a stable random frame, style and size, and the Breast Expansion / Reduction spells step through the sizes. All bodies carry a cloth patch (jiggle) on breasts, butt, belly and thighs, and arm/palm colliders squeeze the breasts.",
   "replacer_pak": "BCBPak.pak",
-  "replacer_mesh": "Generated/Public/BCBPak/Assets/HUM_F_NKD_HighPolyTest_KEL.GR2",
   "replacer_bank": "Public/BCBPak/Content/Assets/Characters/Humans/[PAK]_Female_Clothing/_merged.lsf",
-  "base_bodies": ["db6e5918-8514-4dcc-8363-e8fd3c50cce5", "9e43f0e4-d063-d85c-87b4-470d569645db"],
-  "weights": {
-    "replacer": 30,
-    "f80": 12,
-    "f80_max": 6,
-    "f80_soft": 4,
-    "juno_e": 12,
-    "mercy_c": 8,
-    "kiriko_c": 8,
-    "juno_b": 7,
-    "jubilee_b": 7,
-    "cinderella_a": 6
+  "frames": {
+    "replacer": 10,
+    "fit": 6,
+    "petite": 6,
+    "kiriko_c": 4,
+    "jubilee_b": 4,
+    "soft_curvy": 6,
+    "f80_soft": 3,
+    "f80": 5,
+    "f80_max": 2,
+    "juno_b": 4,
+    "cinderella_a": 4,
+    "mercy_c": 4,
+    "thick": 6,
+    "pear": 5,
+    "chubby": 5,
+    "juno_e": 5,
+    "np_lux": 4,
+    "np_loba": 4,
+    "np_domina": 4,
+    "np_black_cat": 4,
+    "np_f80": 3,
+    "np_thicc": 3,
+    "np_toon": 3
+  },
+  "sizes": {
+    "xs": 6,
+    "s": 11,
+    "m": 16,
+    "mp": 15,
+    "l": 15,
+    "lp": 11,
+    "xl": 10,
+    "xlp": 7,
+    "xxl": 6,
+    "xxxl": 3
+  },
+  "cloth_weights": {
+    "breast": 0.55,
+    "breast_edge": 0.0,
+    "butt": 0.3,
+    "belly": 0.16,
+    "thigh": 0.12
+  },
+  "cloth_params": {
+    "AnimDriveSpringForce": 550,
+    "AnimDriveDampingForce": 0,
+    "Damping": "0.08 0.08 0.08",
+    "LinearInertia": "0.5 0.5 0.5",
+    "AngularInertia": "0.5 0.5 0.5",
+    "CentrifugalInertia": "0.5 0.5 0.5",
+    "StretchLimit": "1.05",
+    "CompressionLimit": "0.95"
   },
   "labels": {
     "replacer": "Installed body (BCB)",
-    "f80": "F80 style",
-    "f80_max": "F80 style, max",
-    "f80_soft": "F80 style, soft",
-    "juno_e": "Juno E chubby",
-    "mercy_c": "Mercy C",
+    "fit": "Fit",
+    "petite": "Petite",
     "kiriko_c": "Kiriko C",
-    "juno_b": "Juno B",
     "jubilee_b": "Jubilee B",
-    "cinderella_a": "Cinderella A"
+    "soft_curvy": "Soft curvy",
+    "f80_soft": "F80 soft",
+    "f80": "F80",
+    "f80_max": "F80 max",
+    "juno_b": "Juno B",
+    "cinderella_a": "Cinderella A",
+    "mercy_c": "Mercy C",
+    "thick": "Thick",
+    "pear": "Pear",
+    "chubby": "Chubby",
+    "juno_e": "Juno E chubby",
+    "xs": "XS",
+    "s": "S",
+    "m": "M",
+    "l": "L",
+    "xl": "XL",
+    "xxl": "XXL",
+    "xxxl": "XXXL",
+    "np_lux": "Lux",
+    "np_loba": "Loba",
+    "np_domina": "Domina",
+    "np_black_cat": "Black Cat",
+    "np_f80": "NP F80",
+    "np_thicc": "NP Thicc",
+    "np_toon": "NP Toon",
+    "mp": "M+",
+    "lp": "L+",
+    "xlp": "XL+",
+    "natural": "Natural",
+    "perky": "Perky",
+    "heavy": "Heavy hang"
+  },
+  "races": {
+    "human": {
+      "bcb_mesh": "Generated/Public/BCBPak/Assets/HUM_F_NKD_HighPolyTest_KEL.GR2",
+      "dae": "build/conv/bcb/bcb_body.dae",
+      "geometry": "HUM_F_NKD_Body_A_Mesh-geom",
+      "template": "build/jiggle/tjiu/HUM_F_NKD_Body_A_one_cloth_mesh.GR2",
+      "record": "build/jiggle/tjiu/hum_record.lsx",
+      "mesh_name": "HUM_F_NKD_Body_A_Mesh",
+      "prefix": "NG",
+      "base_bodies": {
+        "db6e5918-8514-4dcc-8363-e8fd3c50cce5": "human",
+        "9e43f0e4-d063-d85c-87b4-470d569645db": "elf",
+        "691326d2-1506-970a-2ca4-ebc84b64c877": "elder",
+        "0b9de5f7-6a18-298b-1f3b-762e0ad32d4e": "cambion",
+        "1bc777ea-608c-bac0-76ed-60c052040089": "dryad"
+      },
+      "gr2": "build/conv/bcb/HUM_F_NKD_HighPolyTest_KEL.GR2",
+      "styles": [
+        "natural",
+        "perky",
+        "heavy"
+      ]
+    },
+    "tiefling": {
+      "bcb_mesh": "Generated/Public/BCBPak/Assets/Characters/_Models/Tieflings/_Female/Resources/TIF_F_NKD_Body_A.GR2",
+      "dae": "build/jiggle/TIF/bcb.dae",
+      "geometry": "TIF_F_NKD_Body_A_Mesh-geom",
+      "template": "build/jiggle/TIF/TIF_F_NKD_Body_A_one_cloth_mesh.GR2",
+      "record": "build/jiggle/TIF/record.lsx",
+      "mesh_name": "TIF_F_NKD_Body_A_Mesh",
+      "prefix": "NGTIF",
+      "base_bodies": {
+        "820ddd41-7946-f026-099f-7034983d50d2": "tiefling",
+        "9fd62078-b993-c3b1-ca74-ffbc04fd5c86": "tiefling glow",
+        "55f471ab-c6af-273d-6afa-1fb0a12d62b0": "tiefling broken legs"
+      },
+      "gr2": "build/jiggle/TIF/bcb.GR2",
+      "frames": [
+        "replacer",
+        "fit",
+        "soft_curvy",
+        "thick",
+        "chubby",
+        "pear",
+        "f80",
+        "juno_e",
+        "np_thicc",
+        "np_black_cat"
+      ],
+      "styles": [
+        "natural"
+      ]
+    },
+    "githyanki": {
+      "bcb_mesh": "Generated/Public/BCBPak/Assets/Characters/_Models/Githyanki/_Female/Resources/GTY_F_NKD_Body_A.GR2",
+      "dae": "build/jiggle/GTY/bcb.dae",
+      "geometry": "HUM_F_NKD_Body_A_Mesh-geom",
+      "template": "build/jiggle/GTY/GTY_F_NKD_Body_A_one_cloth_mesh.GR2",
+      "record": "build/jiggle/GTY/record.lsx",
+      "mesh_name": "GTY_F_NKD_Body_A_Mesh",
+      "prefix": "NGGTY",
+      "base_bodies": {
+        "b7bfa2d3-4dad-d8a3-8639-9e3dddb97a00": "githyanki"
+      },
+      "gr2": "build/jiggle/GTY/bcb.GR2",
+      "frames": [
+        "replacer",
+        "fit",
+        "soft_curvy",
+        "thick",
+        "chubby",
+        "pear",
+        "f80",
+        "juno_e",
+        "np_thicc",
+        "np_black_cat"
+      ],
+      "styles": [
+        "natural"
+      ]
+    },
+    "dwarf": {
+      "kind": "vanilla",
+      "dae": "build/jiggle/races/dwarf.dae",
+      "geometry": "DWR_F_NKD_Body_A_Mesh-geom",
+      "template": "build/jiggle/races/dwarf_template.GR2",
+      "record": "build/jiggle/tjiu/hum_record.lsx",
+      "mesh_name": "DWR_F_NKD_Body_A_Mesh",
+      "prefix": "NGDWR",
+      "name": "DWR_F_NKD_Body_A",
+      "material": "e8d26284-a96e-48ce-b7af-9a46ab219245",
+      "softbody": "4b92327f-0dee-ee91-60e3-c764920db879",
+      "base_bodies": {
+        "774a9359-3d67-4021-b32f-6c229d709741": "dwarf"
+      },
+      "frames": [
+        "replacer",
+        "fit",
+        "soft_curvy",
+        "thick",
+        "chubby",
+        "pear",
+        "f80",
+        "juno_e",
+        "np_thicc",
+        "np_black_cat"
+      ],
+      "styles": [
+        "natural"
+      ]
+    },
+    "goblin": {
+      "kind": "vanilla",
+      "dae": "build/jiggle/races/goblin.dae",
+      "geometry": "GOB_F_NKD_Body_A_Mesh-geom",
+      "template": "build/jiggle/races/goblin_template.GR2",
+      "record": "build/jiggle/tjiu/hum_record.lsx",
+      "mesh_name": "GOB_F_NKD_Body_A_Mesh",
+      "prefix": "NGGOB",
+      "name": "GOB_F_NKD_Body_A",
+      "material": "d841cfc3-2f4a-994d-f3e4-60fe0ce9d056",
+      "softbody": "98e1d44c-347e-ca34-744c-c41ce36b1356",
+      "base_bodies": {
+        "1fa27f62-e62c-9f64-28dd-cfab6362c850": "goblin"
+      },
+      "frames": [
+        "replacer",
+        "fit",
+        "soft_curvy",
+        "thick",
+        "chubby",
+        "pear",
+        "f80",
+        "juno_e",
+        "np_thicc",
+        "np_black_cat"
+      ],
+      "styles": [
+        "natural"
+      ]
+    },
+    "halforc": {
+      "kind": "vanilla",
+      "dae": "build/jiggle/races/halforc.dae",
+      "geometry": "HRC_F_NKD_Body_A_Mesh-geom",
+      "template": "build/jiggle/races/halforc_template.GR2",
+      "record": "build/jiggle/tjiu/hum_record.lsx",
+      "mesh_name": "HRC_F_NKD_Body_A_Mesh",
+      "prefix": "NGHRC",
+      "name": "HRC_F_NKD_Body_A",
+      "material": "1d6a1ec7-c34e-cb82-1bd2-65e1b0f3830c",
+      "softbody": "7df148d5-3118-0b2a-79bc-c9947cb0cc18",
+      "base_bodies": {
+        "ecf0a1f3-1874-8f5c-dde4-40d57af42fe6": "halforc"
+      },
+      "frames": [
+        "replacer",
+        "fit",
+        "soft_curvy",
+        "thick",
+        "chubby",
+        "pear",
+        "f80",
+        "juno_e",
+        "np_thicc",
+        "np_black_cat"
+      ],
+      "styles": [
+        "natural"
+      ]
+    },
+    "dragonborn": {
+      "kind": "vanilla",
+      "dae": "build/jiggle/races/dragonborn.dae",
+      "geometry": "DGB_F_NKD_Body_A_Mesh-geom",
+      "template": "build/jiggle/races/dragonborn_template.GR2",
+      "record": "build/jiggle/tjiu/hum_record.lsx",
+      "mesh_name": "DGB_F_NKD_Body_A_Mesh",
+      "prefix": "NGDGB",
+      "name": "DGB_F_NKD_Body_A",
+      "material": "9b45c363-a889-3b9f-9822-b3cd50c9b74a",
+      "softbody": "3931ff7c-02b3-bfbf-8f77-a382c7573566",
+      "base_bodies": {
+        "99911834-d7c2-481e-2eca-202587d6e3a8": "dragonborn"
+      },
+      "frames": [
+        "replacer",
+        "fit",
+        "soft_curvy",
+        "thick",
+        "chubby",
+        "pear",
+        "f80",
+        "juno_e",
+        "np_thicc",
+        "np_black_cat"
+      ],
+      "styles": [
+        "natural"
+      ]
+    },
+    "strong": {
+      "kind": "vanilla",
+      "dae": "build/jiggle/races/strong.dae",
+      "geometry": "HUM_FS_NKD_Body_A_Mesh-geom",
+      "template": "build/jiggle/races/strong_template.GR2",
+      "record": "build/jiggle/tjiu/hum_record.lsx",
+      "mesh_name": "HUM_FS_NKD_Body_A_Mesh",
+      "prefix": "NGHFS",
+      "name": "HUM_FS_NKD_Body_A",
+      "material": "9106a412-4963-2147-914b-838fd337cf43",
+      "softbody": "aad0d538-f1ce-e669-7728-ec54575c0076",
+      "bodies": {
+        "9725b3db-6e40-054b-dc49-b8e479bc0cba": {
+          "name": "HUM_FS_NKD_Body_A",
+          "material": "9106a412-4963-2147-914b-838fd337cf43",
+          "softbody": "aad0d538-f1ce-e669-7728-ec54575c0076"
+        },
+        "edb26736-c3d5-72a7-b69a-16b5720ba664": {
+          "name": "ELF_FS_NKD_Body_A",
+          "material": "a4aca4bd-08f7-000d-a124-34a900af1401",
+          "softbody": "aad0d538-f1ce-e669-7728-ec54575c0076"
+        }
+      },
+      "base_bodies": {
+        "9725b3db-6e40-054b-dc49-b8e479bc0cba": "strong",
+        "edb26736-c3d5-72a7-b69a-16b5720ba664": "strong_elf"
+      },
+      "frames": [
+        "replacer",
+        "fit",
+        "soft_curvy",
+        "thick",
+        "chubby",
+        "pear",
+        "f80",
+        "juno_e",
+        "np_thicc",
+        "np_black_cat"
+      ],
+      "styles": [
+        "natural"
+      ]
+    },
+    "strong_tiefling": {
+      "kind": "vanilla",
+      "dae": "build/jiggle/races/strong_tiefling.dae",
+      "geometry": "TIF_FS_NKD_Body_A_Mesh-geom",
+      "template": "build/jiggle/races/strong_tiefling_template.GR2",
+      "record": "build/jiggle/tjiu/hum_record.lsx",
+      "mesh_name": "TIF_FS_NKD_Body_A_Mesh",
+      "prefix": "NGTFS",
+      "name": "TIF_FS_NKD_Body_A",
+      "material": "6d46fd76-b821-9d89-78e5-52674d7a0416",
+      "softbody": "aad0d538-f1ce-e669-7728-ec54575c0076",
+      "bodies": {
+        "a89dc12f-f2d2-f66b-cb25-eebbaa429a25": {
+          "name": "TIF_FS_NKD_Body_A",
+          "material": "6d46fd76-b821-9d89-78e5-52674d7a0416",
+          "softbody": "aad0d538-f1ce-e669-7728-ec54575c0076"
+        }
+      },
+      "base_bodies": {
+        "a89dc12f-f2d2-f66b-cb25-eebbaa429a25": "strong_tiefling"
+      },
+      "frames": [
+        "replacer",
+        "fit",
+        "soft_curvy",
+        "thick",
+        "chubby",
+        "pear",
+        "f80",
+        "juno_e",
+        "np_thicc",
+        "np_black_cat"
+      ],
+      "styles": [
+        "natural"
+      ]
+    },
+    "umberlee": {
+      "bcb_mesh": "Generated/Public/BCBPak/Assets/Characters/_Models/Humans/_Female/Resources/HUM_F_NKD_Body_Umberlee.GR2",
+      "gr2": "build/jiggle/races/umberlee.GR2",
+      "dae": "build/jiggle/races/umberlee.dae",
+      "geometry": "HUM_F_NKD_Body_Umberlee_Mesh-geom",
+      "template": "build/jiggle/races/umberlee_template.GR2",
+      "record": "build/jiggle/tjiu/hum_record.lsx",
+      "mesh_name": "HUM_F_NKD_Body_Umberlee_Mesh",
+      "prefix": "NGUMB",
+      "base_bodies": {
+        "eb3c0791-a63f-03b1-ca00-8162f56a8355": "umberlee"
+      },
+      "frames": [
+        "replacer",
+        "fit",
+        "soft_curvy",
+        "thick",
+        "chubby",
+        "pear",
+        "f80",
+        "juno_e",
+        "np_thicc",
+        "np_black_cat"
+      ],
+      "styles": [
+        "natural"
+      ]
+    }
+  },
+  "static": {
+    "orin": {
+      "bcb_mesh": "Generated/Public/BCBPak/Assets/Characters/_Models/Humans/_Female/Resources/HUM_F_NKD_Body_Orin.GR2",
+      "gr2": "build/jiggle/races/orin.GR2",
+      "dae": "build/jiggle/races/orin.dae",
+      "geometry": "HUM_F_NKD_Body_Orin_Mesh-geom",
+      "frame": "f80",
+      "size": "l",
+      "about": "Orin keeps her own mesh and flowing material (second UV set, no vertex colours), so no cloth and no size steps: one curvy static body.",
+      "base_bodies": {
+        "6619c97b-4e90-dc9e-d875-46504949a9b1": "orin"
+      }
+    }
+  },
+  "styles": {
+    "natural": 50,
+    "perky": 25,
+    "heavy": 25
   }
 }

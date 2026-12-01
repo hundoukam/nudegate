@@ -1,0 +1,85 @@
+{
+  "SchemaVersion": 1,
+  "ModName": "Nudegate",
+  "Tabs": [
+    {
+      "TabId": "bodies",
+      "TabName": "Bodies",
+      "Sections": [
+        {
+          "SectionId": "size_spells",
+          "SectionName": "Breast size spells",
+          "Settings": [
+            {
+              "Id": "spells_enabled",
+              "Name": "Give the party the size spells",
+              "Type": "checkbox",
+              "Default": true,
+              "Description": "Breast Expansion and Breast Reduction are added to every party member when a level loads."
+            },
+            {
+              "Id": "steps_per_cast",
+              "Name": "Sizes per cast",
+              "Type": "slider_int",
+              "Default": 1,
+              "Options": { "Min": 1, "Max": 5 },
+              "Description": "How many sizes one cast grows or shrinks her by. Several sizes grow one after another."
+            },
+            {
+              "Id": "growth_delay_ms",
+              "Name": "Time between sizes (ms)",
+              "Type": "slider_int",
+              "Default": 450,
+              "Options": { "Min": 100, "Max": 2000 },
+              "Description": "When a cast moves several sizes, how long each size holds before the next."
+            },
+            {
+              "Id": "min_size",
+              "Name": "Smallest size",
+              "Type": "enum",
+              "Default": "XS",
+              "Options": { "Choices": ["XS", "S", "M", "M+", "L", "L+", "XL", "XL+", "XXL", "XXXL"] },
+              "Description": "Breast Reduction stops here."
+            },
+            {
+              "Id": "max_size",
+              "Name": "Largest size",
+              "Type": "enum",
+              "Default": "XXXL",
+              "Options": { "Choices": ["XS", "S", "M", "M+", "L", "L+", "XL", "XL+", "XXL", "XXXL"] },
+              "Description": "Breast Expansion stops here."
+            },
+            {
+              "Id": "cap_everyone",
+              "Name": "Apply the size limits to every woman",
+              "Type": "checkbox",
+              "Default": false,
+              "Description": "Women whose random size is outside the limits are moved inside them when a level loads."
+            }
+          ]
+        },
+        {
+          "SectionId": "physics",
+          "SectionName": "Jiggle and squeeze (experimental)",
+          "Settings": [
+            {
+              "Id": "jiggle_strength",
+              "Name": "Jiggle strength",
+              "Type": "enum",
+              "Default": "Normal",
+              "Options": { "Choices": ["Off", "Soft", "Normal", "Strong", "Extreme"] },
+              "Description": "How loosely breasts, butt, belly and thighs move. Takes effect for bodies loaded after the change: save and reload to see it everywhere."
+            },
+            {
+              "Id": "squeeze_enabled",
+              "Name": "Arms and hands squeeze the breasts",
+              "Type": "checkbox",
+              "Default": true,
+              "Description": "Arms and palms push the breasts when they press in. Takes effect for bodies loaded after the change."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
